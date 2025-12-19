@@ -107,7 +107,7 @@ const AllTasks = () => {
     <h1 className="text-black font-bold text-[25px] mb-5 flex flex-col items-center justify-center h-full box-border">
       Loading...
     </h1>
-  ) : (
+  ) : ( 
     <div className="all-tasks-contianer">
       <div className="w-full flex flex-col items-start justify-start mb-11">
         <h1 className="text-black font-bold text-[25px] ">All Tasks</h1>

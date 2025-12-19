@@ -4,8 +4,5 @@
     align-items: flex-start;
     justify-content: flex-start;
     width: 100%;
-    margin-top: 100px;
     box-sizing: border-box;
-    overflow: scroll;
-    scrollbar-width: none;
 }

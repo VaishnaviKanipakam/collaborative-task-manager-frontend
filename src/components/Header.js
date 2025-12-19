@@ -1,5 +1,5 @@
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
-import { Link, useLocation } from 'react-router-dom';
+import { Link} from 'react-router-dom';
 import Avatar from '@mui/material/Avatar';
 import CustomButton from './CustomButton';
 import Cookies from 'js-cookie';
@@ -30,7 +30,9 @@ const Header = () => {
         </Link>
       </div>
       <div className='flex flex-row items-center justify-between w-[120px]'>
+        <Link to="/profile">
             <Avatar sx={{ backgroundColor: "#ffffff", color: "#000000"}}>{name[0].toUpperCase()}</Avatar>
+        </Link>
        <CustomButton onClick={onClickLogoutButton}>Logout</CustomButton>
       </div>
     </div>

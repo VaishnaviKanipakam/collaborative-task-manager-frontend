@@ -9,6 +9,7 @@ import CreateTask from "./components/CreateTask"
 import ProtectedRoute from "./components/ProtectedRoute"
 import PublicRoute from "./components/PublicRoute"
 import TaskDetailPage from "./components/TaskDetailPage"
+import UserProfilePage from "./components/UserProfilePage"
 
 const App = () => {
   return (
@@ -21,6 +22,7 @@ const App = () => {
       <Route exact path="/my_tasks" element={<ProtectedRoute><DashboardLayout><MyTasks /></DashboardLayout></ProtectedRoute>}></Route>
       <Route exact path="/create_task" element={<ProtectedRoute><DashboardLayout><CreateTask /></DashboardLayout></ProtectedRoute>}></Route>
       <Route exact path="/task_detail_page/:id" element={<ProtectedRoute><DashboardLayout><TaskDetailPage /></DashboardLayout></ProtectedRoute>}></Route>
+      <Route exact path="/profile" element={<ProtectedRoute><DashboardLayout><UserProfilePage /></DashboardLayout></ProtectedRoute>}></Route>
     </Routes>
    </BrowserRouter>
   )

@@ -44,7 +44,7 @@ const TaskDetailPageItem = (props) => {
   };
 
   const getAllUsersForTaskAssignment = async () => {
-    const url = "http://localhost:5000/auth/all_users";
+    const url = "http://localhost:5000/user/all_users";
 
     const options = {
       method: "GET",
