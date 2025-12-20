@@ -68,7 +68,7 @@ const AllTasks = () => {
   };
 
   const getAllTasks = async () => {
-    const url = `http://localhost:5000/task/get_all_tasks?task_status=${taskStatus}&task_priority=${taskPriority}&due_date=${sortOrder}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/get_all_tasks?task_status=${taskStatus}&task_priority=${taskPriority}&due_date=${sortOrder}`;
 
     const options = {
       method: "GET",

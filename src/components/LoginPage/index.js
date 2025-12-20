@@ -52,7 +52,7 @@ const LoginPage = () => {
   const onSubmitLoginForm = async (event) => {
     event.preventDefault();
     const loginDetails = { password, email };
-    const url = "http://localhost:5000/auth/login";
+    const url = "https://collaborative-task-manager-backend-kai7.onrender.com/auth/login";
 
     const options = {
       method: "POST",

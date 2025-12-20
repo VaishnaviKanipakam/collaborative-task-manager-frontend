@@ -10,7 +10,7 @@ const Dashboard = () => {
   const userId = user?.result?.[0]?.user_id;
 
   const getDashboardTaskCounts = async () => {
-    const url = `http://localhost:5000/dashboard/tasks_counts?user_id=${userId}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/dashboard/tasks_counts?user_id=${userId}`;
 
     const options = {
       method: "GET",

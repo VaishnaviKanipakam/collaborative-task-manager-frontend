@@ -59,7 +59,7 @@ const UserProfilePageItem = (props) => {
     event.preventDefault();
     const profileDetails = { updateName, updateEmail };
 
-    const url = `http://localhost:5000/user/update_profile?user_id=${userId}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/user/update_profile?user_id=${userId}`;
 
     const options = {
       method: "PUT",

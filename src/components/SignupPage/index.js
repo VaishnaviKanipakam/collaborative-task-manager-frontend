@@ -81,7 +81,7 @@ const SignupPage = () => {
 
   const onSubmitSignupForm = async (event) => {
     event.preventDefault();
-    const url = "http://localhost:5000/auth/signup";
+    const url = "https://collaborative-task-manager-backend-kai7.onrender.com/auth/signup";
     const userDetails = { name, email, password, confirmPassword };
 
     const options = {

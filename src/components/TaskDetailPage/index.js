@@ -9,7 +9,7 @@ const TaskDetailPage = () => {
   const jwtToken = Cookies.get("jwt_token");
 
   const getSingleTaskDetails = async () => {
-    const url = `http://localhost:5000/task/get_task?task_id=${id}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/get_task?task_id=${id}`;
 
     const options = {
       method: "GET",

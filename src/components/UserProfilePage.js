@@ -9,7 +9,7 @@ const UserProfilePage = () => {
   const [profileDetails, setProfileDetails] = useState([]);
 
   const getProfileDetails = async () => {
-    const url = `http://localhost:5000/user/profile?user_id=${userId}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/user/profile?user_id=${userId}`;
 
     const options = {
       method: "GET",

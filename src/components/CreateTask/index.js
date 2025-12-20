@@ -24,7 +24,7 @@ const CreateTask = () => {
   const taskCreaterId = user?.result?.[0]?.user_id;
 
   const getAllUsersForTaskAssignment = async () => {
-    const url = "http://localhost:5000/user/all_users";
+    const url = "https://collaborative-task-manager-backend-kai7.onrender.com/user/all_users";
 
     const options = {
       method: "GET",
@@ -162,7 +162,7 @@ const CreateTask = () => {
       taskAssignment,
     ];
 
-    const url = `http://localhost:5000/task/create_task?task_creator_id=${taskCreaterId}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/create_task?task_creator_id=${taskCreaterId}`;
     const options = {
       method: "POST",
       headers: {

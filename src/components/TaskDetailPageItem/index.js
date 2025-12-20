@@ -42,7 +42,7 @@ const TaskDetailPageItem = (props) => {
   };
 
   const getAllUsersForTaskAssignment = async () => {
-    const url = "http://localhost:5000/user/all_users";
+    const url = "https://collaborative-task-manager-backend-kai7.onrender.com/user/all_users";
 
     const options = {
       method: "GET",
@@ -140,7 +140,7 @@ const TaskDetailPageItem = (props) => {
   const onSumitTaskUpdateForm = async (event) => {
     event.preventDefault();
 
-    const url = `http://localhost:5000/task/update_task?task_id=${taskId}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/update_task?task_id=${taskId}`;
     const updateTaskDetails = {
       taskPriority,
       taskStatus,
@@ -166,7 +166,7 @@ const TaskDetailPageItem = (props) => {
   };
 
   const onClickDeleteTaskButton = async () => {
-    const url = `http://localhost:5000/task/delete_task?task_id=${taskId}`;
+    const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/delete_task?task_id=${taskId}`;
 
     const options = {
       method: "DELETE",
