@@ -11,8 +11,8 @@ import "./index.css";
 const CreateTask = () => {
   const [taskName, setTaskName] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
-  const [taskPriority, setTaskPriority] = useState("");
-  const [taskStatus, setTaskStatus] = useState("");
+  const [taskPriority, setTaskPriority] = useState("Low");
+  const [taskStatus, setTaskStatus] = useState("To Do");
   const [taskDueDate, setTaskDueDate] = useState("");
   const [allUsersList, setAllUsersList] = useState([]);
   const [taskAssignment, setTaskAssignment] = useState("");
@@ -153,14 +153,14 @@ const CreateTask = () => {
 
   const onSubmitCreateTaskForm = async (event) => {
     event.preventDefault();
-    const taskDetails = [
+    const taskDetails = {
       taskName,
       taskDescription,
       taskDueDate,
       taskPriority,
       taskStatus,
       taskAssignment,
-    ];
+    };
 
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/create_task?task_creator_id=${taskCreaterId}`;
     const options = {
@@ -187,7 +187,7 @@ const CreateTask = () => {
       setTaskAssignment("");
       setErrorMessage("");
     } else if (response.ok === false) {
-      const errorData = response.json();
+      const errorData =  await response.json();
       setErrorMessage(errorData);
       setMessage(false);
       setSuccessMessage("");
