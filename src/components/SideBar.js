@@ -20,7 +20,7 @@ const SideBar = () => {
           All Tasks
         </CustomButton>
       </Link>
-      <Link to="/my_tasks"  className="mb-4">
+      <Link to="/my_tasks" className="mb-4">
         <CustomButton sx={getStylesForActiveComponent("/my_tasks")}>
           My Tasks
         </CustomButton>

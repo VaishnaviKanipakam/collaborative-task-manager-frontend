@@ -1,21 +1,20 @@
-import { useState, useEffect } from "react"
+import { useState, useEffect } from "react";
 import Cookies from "js-cookie";
-import CustomInput from "../CustomInput";
 import CustomSelect from "../CustomSelect";
 import MyTaskItem from "../MyTaskItem";
 
-import "./index.css"
+import "./index.css";
 
 const MyTasks = () => {
-  const [getMyTasksList, setGetMyTasksList] = useState([])
+  const [getMyTasksList, setGetMyTasksList] = useState([]);
   const jwtToken = Cookies.get("jwt_token");
-   const [taskStatus, setTaskStatus] = useState("");
+  const [taskStatus, setTaskStatus] = useState("");
   const [taskPriority, setTaskPriority] = useState("");
   const [sortOrder, setSortOrder] = useState("");
-  const user = JSON.parse(localStorage.getItem("user"))
-    const userId = user?.result?.[0]?.user_id
+  const user = JSON.parse(localStorage.getItem("user"));
+  const userId = user?.result?.[0]?.user_id;
 
-    const renderTaskStatusFilter = () => {
+  const renderTaskStatusFilter = () => {
     const statusOptions = [
       { value: "To Do", label: "To Do" },
       { value: "In Progress", label: "In Progress" },
@@ -69,10 +68,9 @@ const MyTasks = () => {
       />
     );
   };
-  
 
   const getMyTasks = async () => {
-    const url = `http://localhost:5000/task/get_my_tasks?user_id=${userId}&task_status=${taskStatus}&task_priority=${taskPriority}&due_date=${sortOrder}`
+    const url = `http://localhost:5000/task/get_my_tasks?user_id=${userId}&task_status=${taskStatus}&task_priority=${taskPriority}&due_date=${sortOrder}`;
 
     const options = {
       method: "GET",
@@ -83,11 +81,9 @@ const MyTasks = () => {
       },
     };
 
-    const getMyTasksResponse = await fetch(url, options)
-    console.log("87getMyTasksResponse", getMyTasksResponse)
-    if(getMyTasksResponse.ok === true){
-      const myTasksData = await getMyTasksResponse.json()
-      console.log("90myTasksData", myTasksData)
+    const getMyTasksResponse = await fetch(url, options);
+    if (getMyTasksResponse.ok === true) {
+      const myTasksData = await getMyTasksResponse.json();
       const updatedData = myTasksData.map((eachTask) => ({
         taskId: eachTask.task_id,
         taskTitle: eachTask.task_title,
@@ -95,21 +91,20 @@ const MyTasks = () => {
         taskStatus: eachTask.task_status,
         taskDueDate: eachTask.task_duedate,
       }));
-      setGetMyTasksList(updatedData)
+      setGetMyTasksList(updatedData);
     }
-  }
+  };
 
   useEffect(() => {
-    getMyTasks()
-  }, [taskStatus, taskPriority, sortOrder])
-
+    getMyTasks();
+  }, [taskStatus, taskPriority, sortOrder]);
 
   return getMyTasksList.length === 0 ? (
     <h1 className="text-black font-bold text-[25px] mb-5 flex flex-col items-center justify-center h-full box-border">
       Loading...
     </h1>
   ) : (
-    <div className='my-tasks-container'>
+    <div className="my-tasks-container">
       <div className="w-full flex flex-col items-start justify-start mb-11">
         <h1 className="text-black font-bold text-[25px] ">My Tasks</h1>
         <div className="flex items-center">
@@ -120,10 +115,11 @@ const MyTasks = () => {
           <div>{renderTaskPriorityFilter()}</div>
         </div>
         <div className="flex items-center justify-center">
-           <h5 className="text-black font-semibold text-[15px] mr-2">
+          <h5 className="text-black font-semibold text-[15px] mr-2">
             Sort By:{" "}
           </h5>
-          {renderTaskDueDateFilter()}</div>
+          {renderTaskDueDateFilter()}
+        </div>
       </div>
 
       <ul className="list-none w-full">
@@ -137,8 +133,8 @@ const MyTasks = () => {
           <MyTaskItem key={eachTask.taskId} taskDetails={eachTask} />
         ))}
       </ul>
-    </div> 
-  )
-}
+    </div>
+  );
+};
 
-export default MyTasks
+export default MyTasks;

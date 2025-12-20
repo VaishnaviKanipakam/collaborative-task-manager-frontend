@@ -10,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 import "./index.css";
 
 const SignupPage = () => {
-    const navigate = useNavigate()
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -20,8 +20,8 @@ const SignupPage = () => {
   const [errorMessage, setErrorMessage] = useState("");
 
   const onSubmitSuccess = () => {
-    navigate("/login")
-  }
+    navigate("/login");
+  };
 
   const renderNameField = () => {
     return (
@@ -80,11 +80,11 @@ const SignupPage = () => {
   };
 
   const onSubmitSignupForm = async (event) => {
-    event.preventDefault()
+    event.preventDefault();
     const url = "http://localhost:5000/auth/signup";
-        const userDetails = {name, email, password, confirmPassword}
-   
-        const options = {
+    const userDetails = { name, email, password, confirmPassword };
+
+    const options = {
       method: "POST",
       headers: {
         Accept: "application/json",
@@ -93,8 +93,7 @@ const SignupPage = () => {
       body: JSON.stringify(userDetails),
     };
 
-    const response = await fetch(url, options)
-    console.log("91SignupResponse", response)
+    const response = await fetch(url, options);
     if (response.ok === true) {
       const successData = response.json();
       onSubmitSuccess();
@@ -109,7 +108,7 @@ const SignupPage = () => {
       setErrorMessage(errorData);
       setMessage(false);
     }
-  }
+  };
 
   return (
     <div className="signup-page-container">

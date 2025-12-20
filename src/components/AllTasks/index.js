@@ -11,7 +11,6 @@ const AllTasks = () => {
   const [taskPriority, setTaskPriority] = useState("");
   const [sortOrder, setSortOrder] = useState("");
   const jwtToken = Cookies.get("jwt_token");
-  console.log("9AllTasksJwtToken", jwtToken);
 
   const renderTaskStatusFilter = () => {
     const statusOptions = [
@@ -81,10 +80,8 @@ const AllTasks = () => {
     };
 
     const response = await fetch(url, options);
-    console.log("24AllTasksresponse", response);
     if (response.ok === true) {
       const data = await response.json();
-      console.log("27AllTasksData", data);
       const updatedData = data.map((eachTask) => ({
         taskId: eachTask.task_id,
         taskTitle: eachTask.task_title,
@@ -95,7 +92,6 @@ const AllTasks = () => {
       setGetAllTasksList(updatedData);
     } else if (response.ok === false) {
       const errorData = await response.json();
-      console.log("31AllTaskserrorData", errorData);
     }
   };
 
@@ -107,7 +103,7 @@ const AllTasks = () => {
     <h1 className="text-black font-bold text-[25px] mb-5 flex flex-col items-center justify-center h-full box-border">
       Loading...
     </h1>
-  ) : ( 
+  ) : (
     <div className="all-tasks-contianer">
       <div className="w-full flex flex-col items-start justify-start mb-11">
         <h1 className="text-black font-bold text-[25px] ">All Tasks</h1>
@@ -119,10 +115,11 @@ const AllTasks = () => {
           <div>{renderTaskPriorityFilter()}</div>
         </div>
         <div className="flex items-center justify-center">
-           <h5 className="text-black font-semibold text-[15px] mr-2">
+          <h5 className="text-black font-semibold text-[15px] mr-2">
             Sort By:{" "}
           </h5>
-          {renderTaskDueDateFilter()}</div>
+          {renderTaskDueDateFilter()}
+        </div>
       </div>
 
       <ul className="list-none w-full">

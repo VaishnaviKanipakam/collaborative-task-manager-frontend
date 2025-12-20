@@ -1,15 +1,15 @@
 import Cookies from "js-cookie";
 import { Navigate } from "react-router-dom";
 
-const PublicRoute = ({children}) => {
-    const jwtToken = Cookies.get("jwt_token")
-    const user = JSON.parse(localStorage.getItem("user"))
+const PublicRoute = ({ children }) => {
+  const jwtToken = Cookies.get("jwt_token");
+  const user = JSON.parse(localStorage.getItem("user"));
 
-    if (user && jwtToken){
-        return <Navigate to="/dashboard" />
-    }
-  
-    return children
-}
+  if (user && jwtToken) {
+    return <Navigate to="/dashboard" />;
+  }
 
-export default PublicRoute
+  return children;
+};
+
+export default PublicRoute;

@@ -12,21 +12,19 @@ const CreateTask = () => {
   const [taskName, setTaskName] = useState("");
   const [taskDescription, setTaskDescription] = useState("");
   const [taskPriority, setTaskPriority] = useState("");
-  const [taskStatus, setTaskStatus] = useState("")
-  const [taskDueDate, setTaskDueDate] = useState("")
-  const [allUsersList, setAllUsersList] = useState([])
-  const [taskAssignment, setTaskAssignment] = useState("")
+  const [taskStatus, setTaskStatus] = useState("");
+  const [taskDueDate, setTaskDueDate] = useState("");
+  const [allUsersList, setAllUsersList] = useState([]);
+  const [taskAssignment, setTaskAssignment] = useState("");
   const [message, setMessage] = useState();
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
-  const jwtToken = Cookies.get("jwt_token")
-  const user = JSON.parse(localStorage.getItem("user"))
-  const taskCreaterId =  user?.result?.[0]?.user_id 
-  // console.log("25CreateTasktaskCreaterId", taskCreaterId)
-  // console.log("26CreateTasktaskAssignment", taskAssignment)
+  const jwtToken = Cookies.get("jwt_token");
+  const user = JSON.parse(localStorage.getItem("user"));
+  const taskCreaterId = user?.result?.[0]?.user_id;
 
   const getAllUsersForTaskAssignment = async () => {
-    const url = "http://localhost:5000/user/all_users"
+    const url = "http://localhost:5000/user/all_users";
 
     const options = {
       method: "GET",
@@ -35,20 +33,18 @@ const CreateTask = () => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${jwtToken}`,
       },
-    }
+    };
     const response = await fetch(url, options);
-    console.log("31CreateTaskResponse", response)
-    if(response.ok === true){
-      const data = await response.json()
-      console.log("35CreateTaskData", data)
+    if (response.ok === true) {
+      const data = await response.json();
       const updatedData = data.map((eachUser) => ({
         userId: eachUser.user_id,
         name: eachUser.name,
-        email: eachUser.email
-      }))
-      setAllUsersList(updatedData)
+        email: eachUser.email,
+      }));
+      setAllUsersList(updatedData);
     }
-  }
+  };
 
   const renderTaskNameField = () => {
     return (
@@ -102,7 +98,6 @@ const CreateTask = () => {
     );
   };
 
-
   const renderStatusField = () => {
     const statusOptions = [
       { value: "To Do", label: "To Do" },
@@ -124,11 +119,10 @@ const CreateTask = () => {
   };
 
   const renderAssignToField = () => {
-   
     const priorityOptions = allUsersList.map((eachUser) => ({
-    label: eachUser.name,
-    value: eachUser.userId
-   }))
+      label: eachUser.name,
+      value: eachUser.userId,
+    }));
 
     return (
       <>
@@ -143,7 +137,7 @@ const CreateTask = () => {
     );
   };
 
-   const renderDueDateField = () => {
+  const renderDueDateField = () => {
     return (
       <>
         <CustomInput
@@ -158,10 +152,17 @@ const CreateTask = () => {
   };
 
   const onSubmitCreateTaskForm = async (event) => {
-    event.preventDefault()
-    const taskDetails = [taskName, taskDescription, taskDueDate, taskPriority, taskStatus, taskAssignment]
+    event.preventDefault();
+    const taskDetails = [
+      taskName,
+      taskDescription,
+      taskDueDate,
+      taskPriority,
+      taskStatus,
+      taskAssignment,
+    ];
 
-    const url = `http://localhost:5000/task/create_task?task_creator_id=${taskCreaterId}`
+    const url = `http://localhost:5000/task/create_task?task_creator_id=${taskCreaterId}`;
     const options = {
       method: "POST",
       headers: {
@@ -169,41 +170,40 @@ const CreateTask = () => {
         "Content-Type": "application/json",
         Authorization: `Bearer ${jwtToken}`,
       },
-      body: JSON.stringify(taskDetails)
-    }
+      body: JSON.stringify(taskDetails),
+    };
 
-    const response = await fetch(url, options)
-    console.log("173CreateTaskresponse", response)
-    if(response.ok === true){
-      const successData = await response.json()
-      console.log("176CreateTasksuccessData", successData);
+    const response = await fetch(url, options);
+    if (response.ok === true) {
+      const successData = await response.json();
       setSuccessMessage(successData);
       setMessage(true);
-      setTaskName("")
-      setTaskDescription("")
-      setTaskDueDate("")
-      setTaskPriority("")
-      setTaskStatus("")
-      setErrorMessage("")
-      setTaskAssignment("")
-      setErrorMessage("")
-    }else if (response.ok === false) {
+      setTaskName("");
+      setTaskDescription("");
+      setTaskDueDate("");
+      setTaskPriority("");
+      setTaskStatus("");
+      setErrorMessage("");
+      setTaskAssignment("");
+      setErrorMessage("");
+    } else if (response.ok === false) {
       const errorData = response.json();
       setErrorMessage(errorData);
       setMessage(false);
-      setSuccessMessage("")
+      setSuccessMessage("");
     }
-  }
+  };
 
   useEffect(() => {
-    getAllUsersForTaskAssignment()
-  }, [])
-
+    getAllUsersForTaskAssignment();
+  }, []);
 
   return (
     <div className="create-task-container">
       <form onSubmit={onSubmitCreateTaskForm}>
-        <h1 className="text-black font-bold text-[25px] mb-5 text-center">Create Task</h1>
+        <h1 className="text-black font-bold text-[25px] mb-5 text-center">
+          Create Task
+        </h1>
         <div className="w-full">{renderTaskNameField()}</div>
         <div className="w-full">{renderDescriptionField()}</div>
         <div className="w-full">{renderPriorityField()}</div>

@@ -31,9 +31,7 @@ const TaskDetailPageItem = (props) => {
   const user = JSON.parse(localStorage.getItem("user"));
   const loginUserId = user?.result?.[0]?.user_id;
   const jwtToken = Cookies.get("jwt_token");
-  const navigate = useNavigate()
-
-  console.log("6TaskDetailPageItemloginUserId", loginUserId);
+  const navigate = useNavigate();
 
   const handleClickOpen = () => {
     setOpen(true);
@@ -55,10 +53,8 @@ const TaskDetailPageItem = (props) => {
       },
     };
     const response = await fetch(url, options);
-    console.log("31CreateTaskResponse", response);
     if (response.ok === true) {
       const data = await response.json();
-      console.log("35CreateTaskData", data);
       const updatedData = data.map((eachUser) => ({
         userId: eachUser.user_id,
         name: eachUser.name,
@@ -144,59 +140,57 @@ const TaskDetailPageItem = (props) => {
   const onSumitTaskUpdateForm = async (event) => {
     event.preventDefault();
 
-    const url = `http://localhost:5000/task/update_task?task_id=${taskId}`
-    const updateTaskDetails = {taskPriority, taskStatus, taskAssignment, taskDueDate}
+    const url = `http://localhost:5000/task/update_task?task_id=${taskId}`;
+    const updateTaskDetails = {
+      taskPriority,
+      taskStatus,
+      taskAssignment,
+      taskDueDate,
+    };
 
     const options = {
-        method: "PUT",
-        headers: {
+      method: "PUT",
+      headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${jwtToken}`,
       },
-      body: JSON.stringify(updateTaskDetails)
-    }
+      body: JSON.stringify(updateTaskDetails),
+    };
 
-    const taskUpdateResponse = await fetch(url, options)
-    console.log("159taskUpdateResponse", taskUpdateResponse)
-    if (taskUpdateResponse.ok === true){
-        getSingleTaskDetails()
+    const taskUpdateResponse = await fetch(url, options);
+    if (taskUpdateResponse.ok === true) {
+      getSingleTaskDetails();
     }
-
-    // const formData = new FormData(event.currentTarget);
-    // const formJson = Object.fromEntries(formData.entries());
-    // const email = formJson.email;
-    // console.log(email);
     handleClose();
   };
 
   const onClickDeleteTaskButton = async () => {
-    const url = `http://localhost:5000/task/delete_task?task_id=${taskId}`
+    const url = `http://localhost:5000/task/delete_task?task_id=${taskId}`;
 
     const options = {
-        method: "DELETE",
-        headers: {
+      method: "DELETE",
+      headers: {
         Accept: "application/json",
         "Content-Type": "application/json",
         Authorization: `Bearer ${jwtToken}`,
       },
-    }
+    };
     const deleteTaskResponse = await fetch(url, options);
-    console.log("183deleteTaskResponse", deleteTaskResponse)
-    if(deleteTaskResponse.ok === true){
-        navigate("/my_tasks")
+    if (deleteTaskResponse.ok === true) {
+      navigate("/my_tasks");
     }
-  }
-
-useEffect(() => {
-    getAllUsersForTaskAssignment()
-}, [])
+  };
 
   useEffect(() => {
-    if(assignedToId && allUsersList.length > 0){
-        setTaskAssignment(assignedToId)
+    getAllUsersForTaskAssignment();
+  }, []);
+
+  useEffect(() => {
+    if (assignedToId && allUsersList.length > 0) {
+      setTaskAssignment(assignedToId);
     }
-  }, [allUsersList, assignedToId])
+  }, [allUsersList, assignedToId]);
 
   return (
     <li>
@@ -219,7 +213,7 @@ useEffect(() => {
         Assigned : <span className="text-[#303030]">{assignedTo}</span>
       </h6>
 
-      {(creatorId === loginUserId || assignedToId === loginUserId) ? ( 
+      {creatorId === loginUserId || assignedToId === loginUserId ? (
         <>
           <h6 className="font-semibold text-[#616161] text-[15px] mb-3">
             Due Date : <span className="text-[#303030]">{dueDate}</span>
@@ -227,7 +221,12 @@ useEffect(() => {
           <hr className="border border-dashed border-[#616161] w-full mt-3 mb-6" />
           <div className="w-full text-center">
             <CustomButton onClick={handleClickOpen}>Update Task</CustomButton>
-            <CustomButton onClick={onClickDeleteTaskButton} sx={{ marginLeft: "10px" }}>Delete Task</CustomButton>
+            <CustomButton
+              onClick={onClickDeleteTaskButton}
+              sx={{ marginLeft: "10px" }}
+            >
+              Delete Task
+            </CustomButton>
           </div>
 
           <Dialog open={open} onClose={handleClose}>

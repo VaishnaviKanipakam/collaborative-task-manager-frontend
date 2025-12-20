@@ -39,7 +39,7 @@ const CustomSelect = ({
       <Select
         labelId={labelId}
         value={value}
-        label={label}   
+        label={label}
         onChange={onChange}
         sx={{
           background: "linear-gradient(to right, #ffffff, #F2F2F2)",

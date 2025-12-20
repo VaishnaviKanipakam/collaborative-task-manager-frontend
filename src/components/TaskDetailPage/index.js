@@ -5,7 +5,6 @@ import TaskDetailPageItem from "../TaskDetailPageItem";
 
 const TaskDetailPage = () => {
   const { id } = useParams();
-  console.log("6TaskDetailPageId", id);
   const [getSingleTask, setSingleTask] = useState([]);
   const jwtToken = Cookies.get("jwt_token");
 
@@ -21,10 +20,8 @@ const TaskDetailPage = () => {
       },
     };
     const response = await fetch(url, options);
-    console.log("23TaskDetailPageResponse", response);
     if (response.ok === true) {
       const data = await response.json();
-      console.log("26TaskDetailPageData", data);
       const updatedData = data.map((task) => ({
         taskId: task.task_id,
         taskTitle: task.task_title,
@@ -51,7 +48,11 @@ const TaskDetailPage = () => {
       </h1>
       <ul className="w-[500px] h-fit p-6 rounded-xl shadow-lg bg-[#ffffff]">
         {getSingleTask.map((task) => (
-          <TaskDetailPageItem key={task.taskId} taskDetails={task} getSingleTaskDetails={getSingleTaskDetails}/>
+          <TaskDetailPageItem
+            key={task.taskId}
+            taskDetails={task}
+            getSingleTaskDetails={getSingleTaskDetails}
+          />
         ))}
       </ul>
     </div>
