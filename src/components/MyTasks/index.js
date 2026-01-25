@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Cookies from "js-cookie";
 import CustomSelect from "../CustomSelect";
 import MyTaskItem from "../MyTaskItem";
@@ -71,7 +71,7 @@ const MyTasks = () => {
     );
   };
 
-  const getMyTasks = async () => {
+  const getMyTasks = useCallback(async () => {
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/get_my_tasks?user_id=${userId}&task_status=${taskStatus}&task_priority=${taskPriority}&due_date=${sortOrder}`;
 
     const options = {
@@ -93,15 +93,15 @@ const MyTasks = () => {
         taskStatus: eachTask.task_status,
         taskDueDate: eachTask.task_duedate,
         taskAssignedTo: eachTask.assigned_to_name,
-        taskCreater: eachTask.creator_name
+        taskCreater: eachTask.creator_name,
       }));
       setGetMyTasksList(updatedData);
     }
-  };
+  }, [userId, taskStatus, taskPriority, sortOrder, jwtToken]);
 
   useEffect(() => {
     getMyTasks();
-  }, [taskStatus, taskPriority, sortOrder]);
+  }, [taskStatus, taskPriority, sortOrder, getMyTasks]);
 
   return getMyTasksList.length === 0 ? (
     <h1 className="text-black font-bold text-[25px] mb-5 flex flex-col items-center justify-center h-full box-border">
@@ -117,13 +117,13 @@ const MyTasks = () => {
           </h5>
           <div>{renderTaskStatusFilter()}</div>
           <div>{renderTaskPriorityFilter()}</div>
-        </div> 
+        </div>
         <div className="flex items-center justify-center">
           <h5 className="text-black font-semibold text-[15px] mr-2">
             Sort By:{" "}
           </h5>
           {renderTaskDueDateFilter()}
-        </div> 
+        </div>
       </div>
 
       <ul className="list-none w-full">

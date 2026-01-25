@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import Cookies from "js-cookie";
 
 import "./index.css";
@@ -9,7 +9,7 @@ const Dashboard = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const userId = user?.result?.[0]?.user_id;
 
-  const getDashboardTaskCounts = async () => {
+  const getDashboardTaskCounts = useCallback(async () => {
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/dashboard/tasks_counts?user_id=${userId}`;
 
     const options = {
@@ -30,11 +30,11 @@ const Dashboard = () => {
       };
       setDashboardTaskCounts(updatedData);
     }
-  };
+  }, [userId, jwtToken]);
 
   useEffect(() => {
     getDashboardTaskCounts();
-  }, []);
+  }, [getDashboardTaskCounts]);
 
   return (
     <div className="dashboard-container box-border">

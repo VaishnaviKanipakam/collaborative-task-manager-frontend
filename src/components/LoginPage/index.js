@@ -80,6 +80,7 @@ const LoginPage = () => {
       const errorData = await response.json();
       setErrorMessage(errorData);
       setMessage(false);
+      setIsLoading(false);
     }
   };
 

@@ -1,5 +1,5 @@
 import Cookies from "js-cookie";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import UserProfilePageItem from "./UserProfilePageItem";
 
 const UserProfilePage = () => {
@@ -8,7 +8,7 @@ const UserProfilePage = () => {
   const jwtToken = Cookies.get("jwt_token");
   const [profileDetails, setProfileDetails] = useState([]);
 
-  const getProfileDetails = async () => {
+  const getProfileDetails = useCallback(async () => {
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/user/profile?user_id=${userId}`;
 
     const options = {
@@ -29,11 +29,11 @@ const UserProfilePage = () => {
       }));
       setProfileDetails(updatedProfileData);
     }
-  };
+  }, [userId, jwtToken]);
 
   useEffect(() => {
     getProfileDetails();
-  }, []);
+  }, [getProfileDetails]);
 
   return (
     <div className="h-full w-full box-border flex flex-col items-center justify-center">

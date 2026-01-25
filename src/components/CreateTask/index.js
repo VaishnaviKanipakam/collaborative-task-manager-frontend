@@ -1,6 +1,6 @@
 import CustomInput from "../CustomInput";
 import CustomButton from "../CustomButton";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import AddTaskIcon from "@mui/icons-material/AddTask";
 import AssignmentIcon from "@mui/icons-material/Assignment";
 import CustomSelect from "../CustomSelect";
@@ -23,7 +23,7 @@ const CreateTask = () => {
   const user = JSON.parse(localStorage.getItem("user"));
   const taskCreaterId = user?.result?.[0]?.user_id;
 
-  const getAllUsersForTaskAssignment = async () => {
+  const getAllUsersForTaskAssignment = useCallback(async () => {
     const url = "https://collaborative-task-manager-backend-kai7.onrender.com/user/all_users";
 
     const options = {
@@ -44,7 +44,7 @@ const CreateTask = () => {
       }));
       setAllUsersList(updatedData);
     }
-  };
+  }, [jwtToken]);
 
   const renderTaskNameField = () => {
     return (
@@ -196,7 +196,7 @@ const CreateTask = () => {
 
   useEffect(() => {
     getAllUsersForTaskAssignment();
-  }, []);
+  }, [getAllUsersForTaskAssignment]);
 
   return (
     <div className="create-task-container">

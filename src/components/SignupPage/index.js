@@ -111,6 +111,7 @@ const SignupPage = () => {
       const errorData = response.json();
       setErrorMessage(errorData);
       setMessage(false);
+      setIsLoading(false);
     }
   };
 

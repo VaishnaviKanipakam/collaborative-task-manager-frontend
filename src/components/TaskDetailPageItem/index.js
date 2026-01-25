@@ -1,7 +1,7 @@
 import CustomButton from "../CustomButton";
 import CustomInput from "../CustomInput";
 import CustomSelect from "../CustomSelect";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
@@ -41,7 +41,7 @@ const TaskDetailPageItem = (props) => {
     setOpen(false);
   };
 
-  const getAllUsersForTaskAssignment = async () => {
+  const getAllUsersForTaskAssignment = useCallback(async () => {
     const url = "https://collaborative-task-manager-backend-kai7.onrender.com/user/all_users";
 
     const options = {
@@ -62,7 +62,7 @@ const TaskDetailPageItem = (props) => {
       }));
       setAllUsersList(updatedData);
     }
-  };
+  }, [jwtToken]);
 
   const renderPriorityField = () => {
     const priorityOptions = [
@@ -137,7 +137,7 @@ const TaskDetailPageItem = (props) => {
     );
   };
 
-  const onSumitTaskUpdateForm = async (event) => {
+  const onSumitTaskUpdateForm = useCallback(async (event) => {
     event.preventDefault();
 
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/update_task?task_id=${taskId}`;
@@ -163,9 +163,9 @@ const TaskDetailPageItem = (props) => {
       getSingleTaskDetails();
     }
     handleClose();
-  };
+  }, [taskId, jwtToken, taskPriority, taskStatus, taskAssignment, taskDueDate, getSingleTaskDetails]);
 
-  const onClickDeleteTaskButton = async () => {
+  const onClickDeleteTaskButton = useCallback(async () => {
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/delete_task?task_id=${taskId}`;
 
     const options = {
@@ -180,11 +180,11 @@ const TaskDetailPageItem = (props) => {
     if (deleteTaskResponse.ok === true) {
       navigate("/my_tasks");
     }
-  };
+  }, [taskId, jwtToken, navigate]);
 
   useEffect(() => {
     getAllUsersForTaskAssignment();
-  }, []);
+  }, [getAllUsersForTaskAssignment]);
 
   useEffect(() => {
     if (assignedToId && allUsersList.length > 0) {

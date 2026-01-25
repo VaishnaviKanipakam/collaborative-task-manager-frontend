@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Cookies from "js-cookie";
 import TaskItem from "../TaskItem";
 import CustomSelect from "../CustomSelect";
@@ -69,7 +69,7 @@ const AllTasks = () => {
     );
   };
 
-  const getAllTasks = async () => {
+  const getAllTasks = useCallback(async () => {
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/get_all_tasks?task_status=${taskStatus}&task_priority=${taskPriority}&due_date=${sortOrder}`;
 
     const options = {
@@ -94,14 +94,12 @@ const AllTasks = () => {
         taskCreater: eachTask.creator_name,
       }));
       setGetAllTasksList(updatedData);
-    } else if (response.ok === false) {
-      const errorData = await response.json();
-    }
-  };
+    } 
+  }, [taskStatus, taskPriority, sortOrder, jwtToken]);
 
   useEffect(() => {
     getAllTasks();
-  }, [taskStatus, taskPriority, sortOrder]);
+  }, [taskStatus, taskPriority, sortOrder, getAllTasks]);
 
   return getAllTasksList.length === 0 ? (
     <h1 className="text-black font-bold text-[25px] mb-5 flex flex-col items-center justify-center h-full box-border">

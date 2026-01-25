@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import TaskDetailPageItem from "../TaskDetailPageItem";
@@ -8,7 +8,7 @@ const TaskDetailPage = () => {
   const [getSingleTask, setSingleTask] = useState([]);
   const jwtToken = Cookies.get("jwt_token");
 
-  const getSingleTaskDetails = async () => {
+  const getSingleTaskDetails = useCallback(async () => {
     const url = `https://collaborative-task-manager-backend-kai7.onrender.com/task/get_task?task_id=${id}`;
 
     const options = {
@@ -35,11 +35,11 @@ const TaskDetailPage = () => {
       }));
       setSingleTask(updatedData);
     }
-  };
+  }, [id, jwtToken]);
 
   useEffect(() => {
     getSingleTaskDetails();
-  }, []);
+  }, [getSingleTaskDetails]);
 
   return (
     <div className="flex flex-col items-center justify-center w-full h-full">
