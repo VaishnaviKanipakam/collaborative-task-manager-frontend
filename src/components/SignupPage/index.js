@@ -6,6 +6,7 @@ import PermIdentityOutlinedIcon from "@mui/icons-material/PermIdentityOutlined";
 import EmailOutlinedIcon from "@mui/icons-material/EmailOutlined";
 import KeyOutlinedIcon from "@mui/icons-material/KeyOutlined";
 import { useNavigate } from "react-router-dom";
+import CircularProgress from "@mui/material/CircularProgress";
 
 import "./index.css";
 
@@ -18,6 +19,7 @@ const SignupPage = () => {
   const [message, setMessage] = useState();
   const [successMessage, setSuccessMessage] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const onSubmitSuccess = () => {
     navigate("/login");
@@ -81,7 +83,9 @@ const SignupPage = () => {
 
   const onSubmitSignupForm = async (event) => {
     event.preventDefault();
-    const url = "https://collaborative-task-manager-backend-kai7.onrender.com/auth/signup";
+    setIsLoading(true);
+    const url =
+      "https://collaborative-task-manager-backend-kai7.onrender.com/auth/signup";
     const userDetails = { name, email, password, confirmPassword };
 
     const options = {
@@ -108,6 +112,18 @@ const SignupPage = () => {
       setErrorMessage(errorData);
       setMessage(false);
     }
+  };
+
+  const loader = () => {
+    return (
+      <div>
+        <CircularProgress
+          color="black"
+          size={25}
+          sx={{ color: "#ffffff", fontWeight: "bold" }}
+        />
+      </div>
+    );
   };
 
   return (
@@ -144,9 +160,10 @@ const SignupPage = () => {
               fontSize: "15px",
             }}
           >
-            Create Account
+            {isLoading ? loader() : "Create Account"}
           </CustomButton>
         </div>
+
         <p className="text-[#000000] font-georgia mt-8 text-base">
           Already have account?{" "}
           <Link to="/login">

@@ -14,6 +14,7 @@ const AllTasks = () => {
 
   const renderTaskStatusFilter = () => {
     const statusOptions = [
+      { value: "", label: "None" },
       { value: "To Do", label: "To Do" },
       { value: "In Progress", label: "In Progress" },
       { value: "Review", label: "Review" },
@@ -33,6 +34,7 @@ const AllTasks = () => {
 
   const renderTaskPriorityFilter = () => {
     const priorityOptions = [
+      { value: "", label: "None" },
       { value: "Low", label: "Low" },
       { value: "Medium", label: "Medium" },
       { value: "High", label: "High" },
@@ -88,6 +90,8 @@ const AllTasks = () => {
         taskPriority: eachTask.task_priority,
         taskStatus: eachTask.task_status,
         taskDueDate: eachTask.task_duedate,
+        taskAssignedTo: eachTask.assigned_to_name,
+        taskCreater: eachTask.creator_name,
       }));
       setGetAllTasksList(updatedData);
     } else if (response.ok === false) {
@@ -123,11 +127,13 @@ const AllTasks = () => {
       </div>
 
       <ul className="list-none w-full">
-        <div className="grid grid-cols-4 w-full gap-4 mb-4">
+        <div className="grid grid-cols-6 w-full gap-4 mb-4">
           <h2 className="text-black font-bold text-[20px]">Title</h2>
           <h2 className="text-black font-bold text-[20px]">Priority </h2>
           <h2 className="text-black font-bold text-[20px]">Status</h2>
           <h2 className="text-black font-bold text-[20px]">Due Date</h2>
+          <h2 className="text-black font-bold text-[20px]">Created</h2>
+          <h2 className="text-black font-bold text-[20px]">Assign To</h2>
         </div>
         {getAllTasksList.map((eachTask) => (
           <TaskItem key={eachTask.taskId} taskDetails={eachTask} />
