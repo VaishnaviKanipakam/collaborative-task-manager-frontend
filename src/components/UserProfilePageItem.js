@@ -73,7 +73,6 @@ const UserProfilePageItem = (props) => {
 
     const updateProfileResponse = await fetch(url, options);
     if (updateProfileResponse.ok === true) {
-      const profileUpdateData = await updateProfileResponse.json();
       getProfileDetails();
     }
     handleClose();
